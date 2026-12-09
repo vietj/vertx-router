@@ -1,5 +1,6 @@
-- [Memory location](memory-location.md) — memory lives in vertx-router/.claude/memory (gitignored), working docs in vertx-router
-- [Project scope](project-scope.md) — path matcher core, string-only, pull cursor, segment trie, immutable
+- [Current state](current-state.md) — START HERE: where the work stands, repositories and branches, what is paused
+- [Memory location](memory-location.md) — memory lives in vertx-router/.claude/memory, committed with the repository; working docs at its root
+- [Project scope](project-scope.md) — path matcher core, string-only, iterator of matches, segment trie, immutable
 - [Design decisions](design-decisions.md) — ordering, filtering, regex rule, naming, dependencies
 - [Platform constraints](platform-constraints.md) — Vert.x 5.3 master, JDK 11, vertx-core only
 - [vertx-web oracle](vertx-web-oracle.md) — ~/vertx-web is the parity oracle and may be modified carefully
@@ -9,3 +10,6 @@
 - [Prototyping stage](prototyping-stage.md) — global shape first, do not press on details
 - [vertx-core source](vertx-core-source.md) — ~/vert.x clone, RFC3986 normalization reference
 - [Testing style](testing-style.md) — plain JUnit 5; if async ever needed: vertx-junit5 declarative Checkpoint, never VertxTestContext
+- [Test triage](test-triage.md) — TESTS.md: vertx-web path tests triaged, findings, how to probe vertx-web
+- [Simplifications welcome](simplifications-welcome.md) — simplify what a refactoring makes redundant, in the same commit
+- [Linear regex router](linear-regex-router.md) — vertx-web next release: linear regexes by default (MatchingMode); SegmentMatcher made linear; alignment and integration paused until it is merged

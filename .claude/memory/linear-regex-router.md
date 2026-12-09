@@ -1,0 +1,22 @@
+---
+name: linear-regex-router
+description: vertx-web's next release matches paths with "linear" regexes by default (MatchingMode); this is the new baseline vertx-router must not be worse than
+metadata:
+  type: project
+---
+
+User (2026-12-11/12): vertx-web's next release has `MatchingMode` (`Router#pathMatching(MatchingMode)`, `Route#virtualHost(MatchingMode, String)`): `LINEAR` (default) builds the `java.util.regex` pattern of a path with params so that matching is proportional to the request length; `LEGACY` is the previous regex. Same results for normal requests. It is still a backtracking regex engine: my first guess (an automaton) was wrong. It does not cover explicit regex routes (`pathRegex`). The work is on a pending security branch of vertx-web, not in this box; keep its identifier out of documents and commits.
+
+Reference document given by the user: https://gist.github.com/vietj/26fb4508fbddedc550a3b1ec3a535806 (file linear-path-matching.md). Its method is worth reusing: count `CharSequence.charAt` reads per input char; crafted requests = static prefix + a short unit repeated to ~4,000 chars + a tail that fails.
+
+Key figures from it: linear = constant reads per char, set by the route: +~3.5 per param separated by one char (`/:a.:b.:c` 10, ten params 37), but multiplied by 2 to 3.4 per param separated by several chars (`--`: 4 params 137/char = 2.5 ms, 6 params 30 ms, 8 params 354 ms for 4,000 chars). The user accepted that. Legacy: more than a billion reads from 3 params.
+
+**Why:** the baseline changed. "vertx-router costs about the same as vertx-web's regex" was measured against the legacy regex only.
+
+**How to apply:** `SegmentMatcher` (backtracking) is now worse than vertx-web's default on crafted segments. My timings on 2026-12-12 (one pattern, failure inside the segment because a final literal is absent): `/files/:name.:ext!` 3 ms at 4,000 chars (quadratic); `/:year-:month-:day!` 1.1 s at 4,000 (cubic); `/bbox/:minx--:miny--:maxx--:maxy!` 8.4 s at 1,000. But the gist's own crafted requests (tail `/x`) cost 1 to 11 microseconds in vertx-router at any length: a param never crosses `/` and a segment that matches is never re-cut, so a failure in a later segment costs nothing. Before vertx-router can replace the linear mode, the segment matching must be made linear; I proposed a right-to-left table over (part, position) giving about parts × length steps with no factor per separator (not implemented, not agreed yet). See [[vertx-web-oracle]], [[design-decisions]].
+
+**Done 2026-12-12:** `SegmentMatcher` is linear, results unchanged. Fast paths: no param; one param matching the whole segment (no allocation). General case: rows `last[part][pos]` (furthest position ≤ pos from which the parts match) filled from the last part, `first[part][pos]` only after a non-greedy param, `digitsEnd` for integer/number; a param's capture is one lookup. Cost: parts × length, one int array per part. New `SegmentMatchingTest`: 200,000 random comparisons with the old backtracking search kept in the test as reference, crafted 16,000-char segments under a timeout. Timings at 4,000 chars: 43 to 173 µs for the routes that took 1 s to "not finished"; 8 params separated by `--`: 173 µs (linear regex: 354 ms). The linear branch is now local: `sec/…` branch of ~/vertx-web, classes `impl/regex/LinearRouteRegexBuilder`, `RoutePath`, `MatchingMode`.
+
+**Still to align with LINEAR (not done, user to decide):** integer/number at most 19 digits (and 19 after the dot) with no leading zero (`/007` is not an integer); paths LINEAR rejects (integer/number directly followed by a param; a number followed by a dot and a digit or typed param between two untyped params); a trailing `*` may contain line terminators. Literal regex chars: LINEAR escapes them all, which is what vertx-router already does, so that open question is settled.
+
+**Paused (user, 2026-12-12):** "we will get back to this when vertx web is merged and redo the integration in vertx-web". When the linear mode is on vertx-web master: (1) rebuild the `vertx-router` branch of ~/vertx-web on the new master (its independent cleanup commits touch `RouteState`/`RouteImpl`, which the linear work restructured into `impl/regex`, so expect to redo rather than rebase); (2) align vertx-router with LINEAR (list above); (3) then the many-routes benchmark against the linear mode, which is the main remaining argument for vertx-router. Do not start these before the user says the merge happened.
