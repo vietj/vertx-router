@@ -163,6 +163,8 @@ treat as literals, or reject in the parser: to decide at refinement.
 
 ## Testing
 
+- Tests are plain JUnit 5 (Jupiter) tests: the engine is synchronous and the project has no
+  asynchronous tests for now.
 - vertx-web (`~/vertx-web`, 5.3.0-SNAPSHOT) is the oracle and may be modified (separate branches,
   stated purpose, behavior changes need sign-off).
 - Port the path-matching intent of vertx-web's routing tests (`RouterTest`, `SubRouterTest`,

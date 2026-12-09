@@ -8,3 +8,4 @@
 - [Git history](git-history.md) — fold changes into existing commits, keep history clean
 - [Prototyping stage](prototyping-stage.md) — global shape first, do not press on details
 - [vertx-core source](vertx-core-source.md) — ~/vert.x clone, RFC3986 normalization reference
+- [Testing style](testing-style.md) — plain JUnit 5; if async ever needed: vertx-junit5 declarative Checkpoint, never VertxTestContext
