@@ -1,0 +1,10 @@
+- [Memory location](memory-location.md) — memory lives in vertx-router/.claude/memory (gitignored), working docs in vertx-router
+- [Project scope](project-scope.md) — path matcher core, string-only, pull cursor, segment trie, immutable
+- [Design decisions](design-decisions.md) — ordering, filtering, regex rule, naming, dependencies
+- [Platform constraints](platform-constraints.md) — Vert.x 5.3 master, JDK 11, vertx-core only
+- [vertx-web oracle](vertx-web-oracle.md) — ~/vertx-web is the parity oracle and may be modified carefully
+- [Private security fixes](security-private.md) — security input is private; keep details out of docs/commits
+- [Open questions](open-questions.md) — unresolved design choices
+- [Git history](git-history.md) — fold changes into existing commits, keep history clean
+- [Prototyping stage](prototyping-stage.md) — global shape first, do not press on details
+- [vertx-core source](vertx-core-source.md) — ~/vert.x clone, RFC3986 normalization reference
