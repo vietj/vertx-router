@@ -1,0 +1,138 @@
+/*
+ * Copyright (c) 2011-2026 Contributors to the Eclipse Foundation
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0, or the Apache License, Version 2.0
+ * which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ */
+package io.vertx.router.tests;
+
+import io.vertx.router.pattern.BooleanParam;
+import io.vertx.router.pattern.IntegerParam;
+import io.vertx.router.pattern.Literal;
+import io.vertx.router.pattern.NumberParam;
+import io.vertx.router.pattern.Part;
+import io.vertx.router.pattern.PathPattern;
+import io.vertx.router.pattern.Segment;
+import io.vertx.router.pattern.TextParam;
+import io.vertx.router.pattern.UuidParam;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * A DSL for building patterns in tests, e.g. {@code /users/:id} is
+ * <pre>
+ * pattern()
+ *   .segment("users")
+ *   .segment(segment -> segment.text("id"))
+ *   .optionalSlash()
+ * </pre>
+ * Params are greedy.
+ */
+public final class PatternDsl {
+
+  private PatternDsl() {
+  }
+
+  /**
+   * @return a builder of pattern, ended by {@link PatternBuilder#exact()}, {@link PatternBuilder#optionalSlash()}
+   *         or {@link PatternBuilder#any()}
+   */
+  public static PatternBuilder pattern() {
+    return new PatternBuilder();
+  }
+
+  public static final class PatternBuilder {
+
+    private final List<Segment> segments = new ArrayList<>();
+
+    private PatternBuilder() {
+    }
+
+    public PatternBuilder segment(Consumer<SegmentBuilder> config) {
+      SegmentBuilder builder = new SegmentBuilder();
+      config.accept(builder);
+      segments.add(new Segment(builder.parts));
+      return this;
+    }
+
+    /**
+     * Add a segment made of a single literal.
+     */
+    public PatternBuilder segment(String literal) {
+      return segment(segment -> segment.literal(literal));
+    }
+
+    /**
+     * Add an empty segment.
+     */
+    public PatternBuilder segment() {
+      return segment(segment -> {
+      });
+    }
+
+    /**
+     * @return the pattern, the path ends where the pattern ends
+     */
+    public PathPattern exact() {
+      return new PathPattern(segments, PathPattern.End.EXACT);
+    }
+
+    /**
+     * @return the pattern, the path ends where the pattern ends or has one extra trailing slash
+     */
+    public PathPattern optionalSlash() {
+      return new PathPattern(segments, PathPattern.End.OPTIONAL_SLASH);
+    }
+
+    /**
+     * @return the pattern, everything that remains in the path matches
+     */
+    public PathPattern any() {
+      return new PathPattern(segments, PathPattern.End.ANY);
+    }
+  }
+
+  public static final class SegmentBuilder {
+
+    private final List<Part> parts = new ArrayList<>();
+
+    private SegmentBuilder() {
+    }
+
+    public SegmentBuilder literal(String value) {
+      parts.add(new Literal(value));
+      return this;
+    }
+
+    public SegmentBuilder text(String name) {
+      parts.add(new TextParam(name, true));
+      return this;
+    }
+
+    public SegmentBuilder integer(String name) {
+      parts.add(new IntegerParam(name, true));
+      return this;
+    }
+
+    public SegmentBuilder number(String name) {
+      parts.add(new NumberParam(name, true));
+      return this;
+    }
+
+    public SegmentBuilder bool(String name) {
+      parts.add(new BooleanParam(name, true));
+      return this;
+    }
+
+    public SegmentBuilder uuid(String name) {
+      parts.add(new UuidParam(name, true));
+      return this;
+    }
+  }
+}
