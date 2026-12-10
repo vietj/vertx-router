@@ -32,7 +32,7 @@ import java.util.function.Consumer;
  *   .segment(segment -> segment.text("id"))
  *   .optionalSlash()
  * </pre>
- * Params are greedy.
+ * Params are greedy, unless said otherwise.
  */
 public final class PatternDsl {
 
@@ -111,27 +111,47 @@ public final class PatternDsl {
     }
 
     public SegmentBuilder text(String name) {
-      parts.add(new TextParam(name, true));
+      return text(name, true);
+    }
+
+    public SegmentBuilder text(String name, boolean greedy) {
+      parts.add(new TextParam(name, greedy));
       return this;
     }
 
     public SegmentBuilder integer(String name) {
-      parts.add(new IntegerParam(name, true));
+      return integer(name, true);
+    }
+
+    public SegmentBuilder integer(String name, boolean greedy) {
+      parts.add(new IntegerParam(name, greedy));
       return this;
     }
 
     public SegmentBuilder number(String name) {
-      parts.add(new NumberParam(name, true));
+      return number(name, true);
+    }
+
+    public SegmentBuilder number(String name, boolean greedy) {
+      parts.add(new NumberParam(name, greedy));
       return this;
     }
 
     public SegmentBuilder bool(String name) {
-      parts.add(new BooleanParam(name, true));
+      return bool(name, true);
+    }
+
+    public SegmentBuilder bool(String name, boolean greedy) {
+      parts.add(new BooleanParam(name, greedy));
       return this;
     }
 
     public SegmentBuilder uuid(String name) {
-      parts.add(new UuidParam(name, true));
+      return uuid(name, true);
+    }
+
+    public SegmentBuilder uuid(String name, boolean greedy) {
+      parts.add(new UuidParam(name, greedy));
       return this;
     }
   }
