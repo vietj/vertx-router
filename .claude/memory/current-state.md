@@ -138,3 +138,5 @@ The user backed up the three vertx-web branches on 2026-12-13 and said a new age
 **How the user works** ([[prototyping-stage]], [[simplifications-welcome]], [[testing-style]]): short decisions one at a time; explain before large changes; fold changes into existing commits; local commits only, never push.
 
 **Committed 2026-12-20 at the user's request, amended into the existing commits in both repositories:** vertx-router `Add the router` (was `Add the routing package`; holds the package layout, the renames and `io.vertx.router.impl`; backup branch `master-backup-before-amend`); vertx-web `Route with the path matcher of vertx-router` (`4f7072ff5`). Paragraphs above that say UNCOMMITTED about these steps are done.
+
+**vertx-router history will be squashed at the end (user, 2026-12-20: "at the end we will squash the vertx router history so it does not mater much").** Do not spend effort polishing which commit a change lands in, and do not offer to rewrite earlier commits.
