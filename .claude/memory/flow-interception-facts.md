@@ -21,7 +21,7 @@ Facts the user gave, in order:
 
 9. "servlet filters are really bad". Do not take them as a model either.
 
-10. Envoy HTTP filters "seems indeed to have a phase" (decode/encode headers, data, trailers). "I think one thing we could have is filtering by phase eventually": a filter applies to a phase (my reading: it declares the phases it takes part in instead of being called for all and testing the phase itself, as web client interceptors do).
+10. Envoy HTTP filters "seems indeed to have a phase" (decode/encode headers, data, trailers). "I think one thing we could have is filtering by phase eventually", clarified: "I mean like on vertx-web when we filter by HTTP GET or accept header". So filtering = the criteria that select whether a step applies to a request (method, Accept header, like a Vert.x Web route), and such criteria belong to a phase (those are known in the header phase). My first reading (a filter declares the phases it takes part in) was not what the user meant.
 
 My readings (mine, not confirmed as decisions): outcomes must be protocol-neutral and travel through the chain, translated at the end; a step never touches the real response; request and response directions can overlap with streaming.
 
