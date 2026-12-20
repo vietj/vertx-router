@@ -19,3 +19,4 @@
 - [Explicit go before large steps](explicit-go-before-large-steps.md) — "wdyt" or a remark about a later step is not approval; wait for an explicit OK
 - [Keep vertx-web in step](keep-vertx-web-in-step.md) — after a change in vertx-router, check and adapt vertx-web without being asked
 - [Complexity is the stop signal](complexity-is-the-stop-signal.md) — the user nearly gave up before the builder for lack of simplicity; ask "is this simple?", flag accumulating workarounds early
+- [Visual pages help](visual-pages-help.md) — the diagram pages helped the user follow and steer the design; keep them in step with the code
