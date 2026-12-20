@@ -10,7 +10,9 @@
  */
 open module io.vertx.router.tests {
 
-  requires io.vertx.router;
-  requires org.junit.jupiter.api;
+  requires transitive io.vertx.router;
+  requires transitive org.junit.jupiter.api;
+
+  exports io.vertx.router.tests.matcher;
 
 }

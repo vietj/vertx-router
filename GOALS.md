@@ -125,6 +125,21 @@ array version.
 - `rest` is an offset into the same string that was matched, never recomputed from a
   transformed string.
 
+## Route matcher
+
+The package `io.vertx.router.matcher` is what a router is built on: it finds, for the path of a
+request, the routes of a router whose path matches, in the order of the routes. It has no HTTP
+concept, no handler and no sub-router, see the non-goals. Vert.x Web uses it for its path routing,
+and the next router can be built on it.
+
+- `RouteMatcherBuilder<R>` builds a `RouteMatcher<R>`: the routes are added in order, each as a route
+  without a path, with a path (matched together with the others by the path matcher), with a
+  regex, or with its own `PathMatcher`. `R` is what a route is for who builds the routing.
+- `RouteMatcher.matches(MatchRequest)` gives the `RouteMatch`es of a path. A match gives back the
+  route and writes the path params (`PathParam`) and the rest of the path to a `MatchResponse`.
+- The tests (`RouteMatcherTest`, `RouteMatcherBuilderExamplesTest`) only use these types. They are
+  published as a test jar: Vert.x Web runs `RouteMatcherTest` with each of its matching engines.
+
 ## Input string
 
 - vertx-web normalizes the request path, then gives it to the engine; it decodes params after

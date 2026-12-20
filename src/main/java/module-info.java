@@ -10,7 +10,9 @@
  */
 module io.vertx.router {
 
-  exports io.vertx.router;
-  exports io.vertx.router.pattern;
+  exports io.vertx.router.path;
+  exports io.vertx.router.path.pattern;
+  exports io.vertx.router.matcher;
+  exports io.vertx.router.matcher.impl;
 
 }
