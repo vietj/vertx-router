@@ -18,4 +18,4 @@
 - [Next-generation router](next-generation-router.md) — the routing framework is meant to move to vertx-router for reuse; decouple it from RouteState, RouteImpl, MatchingEngine
 - [Explicit go before large steps](explicit-go-before-large-steps.md) — "wdyt" or a remark about a later step is not approval; wait for an explicit OK
 - [Keep vertx-web in step](keep-vertx-web-in-step.md) — after a change in vertx-router, check and adapt vertx-web without being asked
-- [Complexity is the stop signal](complexity-is-the-stop-signal.md) — the user nearly gave up before the builder; flag accumulating workarounds early and propose the simpler shape
+- [Complexity is the stop signal](complexity-is-the-stop-signal.md) — the user nearly gave up before the builder for lack of simplicity; ask "is this simple?", flag accumulating workarounds early
