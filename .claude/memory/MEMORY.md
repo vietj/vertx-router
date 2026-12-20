@@ -17,3 +17,4 @@
 - [Constructor assignments last](constructor-assignments-last.md) — in constructors, compute into locals first, assign fields in one block at the end
 - [Next-generation router](next-generation-router.md) — the routing framework is meant to move to vertx-router for reuse; decouple it from RouteState, RouteImpl, MatchingEngine
 - [Explicit go before large steps](explicit-go-before-large-steps.md) — "wdyt" or a remark about a later step is not approval; wait for an explicit OK
+- [Keep vertx-web in step](keep-vertx-web-in-step.md) — after a change in vertx-router, check and adapt vertx-web without being asked
