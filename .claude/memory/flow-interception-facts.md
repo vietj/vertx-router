@@ -31,4 +31,6 @@ My readings (mine, not confirmed as decisions): outcomes must be protocol-neutra
 
 **Method the user intends (2026-12-20):** "I am not trying for now to infer a design"; "perhaps we will try to make emerge a design from the various use cases step by step". So: one use case at a time, the user leads; add only what the use case needs; no design proposed ahead of the use cases. I gave a survey of interception in other projects (Envoy, nginx/Kong, gRPC, JAX-RS, Netty, servlet, ASP.NET/Koa, Finagle/Tower, OkHttp) from memory, as observations; Envoy is the closest to the user's list (phases per direction, `sendLocalReply`).
 
+**Document (asked by the user: "organize them in a document so I can read them again and perhaps then connect them"):** `FLOW.md` at the root of the repository, UNCOMMITTED: what exists and what is wrong/right with it, 12 requirements in five groups, the named use cases, open points, appendix on other projects. Requirements and observations only; connecting them is for the user to do or ask.
+
 **How to apply:** when this topic resumes, start from these facts; the body-buffering filter written without a hack is a good test of any design. Related: [[next-generation-router]], [[complexity-is-the-stop-signal]], [[explicit-go-before-large-steps]].
