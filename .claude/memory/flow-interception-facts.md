@@ -21,6 +21,8 @@ Facts the user gave, in order:
 
 9. "servlet filters are really bad". Do not take them as a model either.
 
+10. Envoy HTTP filters "seems indeed to have a phase" (decode/encode headers, data, trailers). "I think one thing we could have is filtering by phase eventually": a filter applies to a phase (my reading: it declares the phases it takes part in instead of being called for all and testing the phase itself, as web client interceptors do).
+
 My readings (mine, not confirmed as decisions): outcomes must be protocol-neutral and travel through the chain, translated at the end; a step never touches the real response; request and response directions can overlap with streaming.
 
 **Method the user intends (2026-12-20):** "I am not trying for now to infer a design"; "perhaps we will try to make emerge a design from the various use cases step by step". So: one use case at a time, the user leads; add only what the use case needs; no design proposed ahead of the use cases. I gave a survey of interception in other projects (Envoy, nginx/Kong, gRPC, JAX-RS, Netty, servlet, ASP.NET/Koa, Finagle/Tower, OkHttp) from memory, as observations; Envoy is the closest to the user's list (phases per direction, `sendLocalReply`).
