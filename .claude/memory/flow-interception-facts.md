@@ -19,4 +19,6 @@ Facts the user gave, in order:
 
 My readings (mine, not confirmed as decisions): outcomes must be protocol-neutral and travel through the chain, translated at the end; a step never touches the real response; request and response directions can overlap with streaming.
 
+**Method the user intends (2026-12-20):** "I am not trying for now to infer a design"; "perhaps we will try to make emerge a design from the various use cases step by step". So: one use case at a time, the user leads; add only what the use case needs; no design proposed ahead of the use cases. I gave a survey of interception in other projects (Envoy, nginx/Kong, gRPC, JAX-RS, Netty, servlet, ASP.NET/Koa, Finagle/Tower, OkHttp) from memory, as observations; Envoy is the closest to the user's list (phases per direction, `sendLocalReply`).
+
 **How to apply:** when this topic resumes, start from these facts; the body-buffering filter written without a hack is a good test of any design. Related: [[next-generation-router]], [[complexity-is-the-stop-signal]], [[explicit-go-before-large-steps]].
