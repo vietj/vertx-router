@@ -1,0 +1,22 @@
+---
+name: flow-interception-facts
+description: Facts and requirements the user listed about the flow of a request/response and interception, before any design (2026-12-20)
+metadata:
+  type: project
+---
+
+Topic opened by the user on 2026-12-20 after the route matcher was cleaned up: "the flow of a request and response (whathever it is, not necessarily HTTP) and how things can be applied / intercepted somehow". **No design yet**: "I don't know yet about the design, for now I am just listing facts related to interception that I noticed over the years. perhaps there are good ideas in other projects than vertx". Do not propose or build a design until asked; listen, restate briefly, let the user continue.
+
+Facts the user gave, in order:
+
+1. The natural first choice is the Vert.x Web flow (router + `RoutingContext`, `next()`); it has limitations.
+2. It is HTTP based and often coupled to the HTTP response status code.
+3. Why that is a limitation: some handlers are generic, like the vertx-auth integration, yet coupled to vertx-web; the auth integration should work on other things than HTTP, e.g. gRPC.
+4. The Vert.x HTTP proxy interceptor design also has problems: when an interceptor fails it sets a response on the real `HttpServerResponse`; that does not communicate the intent to the interceptor chain, it acts directly on the response.
+5. Example: the filter that buffers the body fails when the body is too large. The user "had to hack to make this work": it operates directly on the response; it works but with limitations.
+6. Wants a concept of phases in the router: first the (request) header phase, then the body phase; possibly also response header and response body phases ("I don't know if that makes sense").
+7. Likes a lot the vertx-web-client interceptor: internal machinery with an index that allows to skip phases, works better than a simple index. Pointed at `interceptorIdx` / `invoking` / `invokeNext` of `io.vertx.ext.web.client.impl.HttpContext` (`fire(phase)` resets the index and, when called from inside an interceptor, only sets `invokeNext`, so the loop continues in the new phase after the interceptor returns).
+
+My readings (mine, not confirmed as decisions): outcomes must be protocol-neutral and travel through the chain, translated at the end; a step never touches the real response; request and response directions can overlap with streaming.
+
+**How to apply:** when this topic resumes, start from these facts; the body-buffering filter written without a hack is a good test of any design. Related: [[next-generation-router]], [[complexity-is-the-stop-signal]], [[explicit-go-before-large-steps]].
