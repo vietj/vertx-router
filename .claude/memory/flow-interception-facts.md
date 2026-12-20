@@ -25,7 +25,7 @@ Facts the user gave, in order:
 
 11. "yes some handler/interceptor would apply to header phase, some to content, etc...": a handler/interceptor belongs to a phase (so both hold: a step applies in a phase, and criteria like method/Accept select whether it applies).
 
-12. "phase should actually be extensible so it might be something like a typed string": not a closed enum (the web client's `ClientPhase` is one); a phase is an identifier anyone can define. Then: "or something like an enum". The form is open (typed string, or enum-like constants); what is stated is that phases are named and extensible.
+12. "phase should actually be extensible so it might be something like a typed string": not a closed enum (the web client's `ClientPhase` is one); a phase is an identifier anyone can define. Then: "or something like an enum". The form is open (typed string, or enum-like constants); what is stated is that phases are named and extensible. Finally: "I mean the phases should not be hardcoded". That is the requirement; the form (string, enum-like) is secondary.
 
 My readings (mine, not confirmed as decisions): outcomes must be protocol-neutral and travel through the chain, translated at the end; a step never touches the real response; request and response directions can overlap with streaming.
 
