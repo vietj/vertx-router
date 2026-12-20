@@ -12,4 +12,8 @@
 - [Testing style](testing-style.md) — plain JUnit 5; if async ever needed: vertx-junit5 declarative Checkpoint, never VertxTestContext
 - [Test triage](test-triage.md) — TESTS.md: vertx-web path tests triaged, findings, how to probe vertx-web
 - [Simplifications welcome](simplifications-welcome.md) — simplify what a refactoring makes redundant, in the same commit
-- [Linear regex router](linear-regex-router.md) — vertx-web next release: linear regexes by default (MatchingMode); SegmentMatcher made linear; alignment and integration paused until it is merged
+- [Linear regex router](linear-regex-router.md) — vertx-web master: linear regexes by default (MatchingEngine.REGEX_LINEAR, not a "mode"); SegmentMatcher made linear; merged upstream 2026-12, alignment and integration to redo
+- [Uncommitted changes](uncommitted-changes.md) — leave work in progress uncommitted for the user to observe; commit only when asked
+- [Constructor assignments last](constructor-assignments-last.md) — in constructors, compute into locals first, assign fields in one block at the end
+- [Next-generation router](next-generation-router.md) — the routing framework is meant to move to vertx-router for reuse; decouple it from RouteState, RouteImpl, MatchingEngine
+- [Explicit go before large steps](explicit-go-before-large-steps.md) — "wdyt" or a remark about a later step is not approval; wait for an explicit OK
