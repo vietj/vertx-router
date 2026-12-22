@@ -21,3 +21,4 @@
 - [Complexity is the stop signal](complexity-is-the-stop-signal.md) — the user nearly gave up before the builder for lack of simplicity; ask "is this simple?", flag accumulating workarounds early
 - [Visual pages help](visual-pages-help.md) — the diagram pages helped the user follow and steer the design; keep them in step with the code
 - [Flow and interception facts](flow-interception-facts.md) — what the user listed about request/response flow and interception, before any design
+- [URLPattern study](urlpattern-study.md) — levels of using URLPattern, level 2 via the builder, optional groups go to the trie
