@@ -10,7 +10,7 @@
  */
 package io.vertx.router.tests.path;
 
-import io.vertx.router.path.VertxWebSyntax;
+import io.vertx.router.path.PathSyntax;
 import io.vertx.router.path.pattern.PathPattern;
 import org.junit.jupiter.api.Test;
 
@@ -21,11 +21,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class VertxWebSyntaxTest {
 
   private static void assertParse(String path, PathPattern expected) {
-    assertEquals(expected, VertxWebSyntax.parse(path));
+    assertEquals(expected, PathSyntax.VERTX_WEB.parse(path));
   }
 
   private static void assertInvalid(String path) {
-    assertThrows(IllegalArgumentException.class, () -> VertxWebSyntax.parse(path));
+    assertThrows(IllegalArgumentException.class, () -> PathSyntax.VERTX_WEB.parse(path));
   }
 
   @Test

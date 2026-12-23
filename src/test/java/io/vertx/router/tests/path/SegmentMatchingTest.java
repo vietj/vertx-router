@@ -12,7 +12,7 @@ package io.vertx.router.tests.path;
 
 import io.vertx.router.path.PathMatch;
 import io.vertx.router.path.PathMatcher;
-import io.vertx.router.path.VertxWebSyntax;
+import io.vertx.router.path.PathSyntax;
 import io.vertx.router.path.pattern.BooleanParam;
 import io.vertx.router.path.pattern.IntegerParam;
 import io.vertx.router.path.pattern.Literal;
@@ -140,7 +140,7 @@ public class SegmentMatchingTest {
   }
 
   private static void assertNoMatch(String route, String path) {
-    PathMatcher matcher = PathMatcher.builder().add(VertxWebSyntax.parse(route)).build();
+    PathMatcher matcher = PathMatcher.builder().add(PathSyntax.VERTX_WEB.parse(route)).build();
     assertTimeoutPreemptively(Duration.ofSeconds(10), () -> {
       Iterator<PathMatch> it = matcher.match(path);
       assertFalse(it.hasNext(), route);
@@ -169,7 +169,7 @@ public class SegmentMatchingTest {
   @Test
   public void testLongSegment() {
     String path = crafted("/files/", "x.xx", 16_000);
-    PathMatcher matcher = PathMatcher.builder().add(VertxWebSyntax.parse("/files/:name.:ext")).build();
+    PathMatcher matcher = PathMatcher.builder().add(PathSyntax.VERTX_WEB.parse("/files/:name.:ext")).build();
     Iterator<PathMatch> it = matcher.match(path);
     assertTrue(it.hasNext());
     PathMatch match = it.next();

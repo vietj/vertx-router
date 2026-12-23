@@ -20,6 +20,8 @@ import io.vertx.router.matcher.impl.MatchResolver;
 import io.vertx.router.matcher.impl.RegexPathMatcher;
 import io.vertx.router.matcher.impl.SequentialMatchResolver;
 import io.vertx.router.matcher.impl.TrieResolver;
+import io.vertx.router.path.PathSyntax;
+import io.vertx.router.path.pattern.PathPattern;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,12 +60,29 @@ public final class RouteMatcherBuilder<R> {
   }
 
   /**
-   * Add a route with a path.
+   * Add a route with a path in the Vert.x Web syntax.
    *
    * @throws IllegalArgumentException when the path is not valid
    */
   public RouteMatcherBuilder<R> addPath(R route, String path) {
-    trie.add(routes.size(), path);
+    return addPath(route, path, PathSyntax.VERTX_WEB);
+  }
+
+  /**
+   * Add a route with a path.
+   *
+   * @param syntax how the path is written
+   * @throws IllegalArgumentException when the path is not valid
+   */
+  public RouteMatcherBuilder<R> addPath(R route, String path, PathSyntax syntax) {
+    return addPath(route, syntax.parse(path));
+  }
+
+  /**
+   * Add a route with the pattern of its path.
+   */
+  public RouteMatcherBuilder<R> addPath(R route, PathPattern pattern) {
+    trie.add(routes.size(), pattern);
     routes.add(route);
     return this;
   }

@@ -23,7 +23,6 @@ import io.vertx.router.path.pattern.Param;
 import io.vertx.router.path.pattern.Part;
 import io.vertx.router.path.pattern.PathPattern;
 import io.vertx.router.path.pattern.Segment;
-import io.vertx.router.path.VertxWebSyntax;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -57,10 +56,9 @@ public final class TrieResolver implements MatchResolver {
 
     /**
      * @param position the position of the route among the routes of the router: the routes are added in order
-     * @throws IllegalArgumentException when the path is not valid
      */
-    public void add(int position, String path) {
-      routes.add(new TrieRoute(position, VertxWebSyntax.parse(path)));
+    public void add(int position, PathPattern pattern) {
+      routes.add(new TrieRoute(position, pattern));
     }
 
     public boolean isEmpty() {

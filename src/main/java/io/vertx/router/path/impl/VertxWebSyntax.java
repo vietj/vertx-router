@@ -8,7 +8,7 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  */
-package io.vertx.router.path;
+package io.vertx.router.path.impl;
 
 import io.vertx.router.path.pattern.BooleanParam;
 import io.vertx.router.path.pattern.IntegerParam;

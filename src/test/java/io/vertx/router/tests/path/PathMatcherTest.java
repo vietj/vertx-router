@@ -12,7 +12,7 @@ package io.vertx.router.tests.path;
 
 import io.vertx.router.path.PathMatch;
 import io.vertx.router.path.PathMatcher;
-import io.vertx.router.path.VertxWebSyntax;
+import io.vertx.router.path.PathSyntax;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -42,7 +42,7 @@ public class PathMatcherTest {
   private static PathMatcher matcher(String... paths) {
     PathMatcher.Builder builder = PathMatcher.builder();
     for (String path : paths) {
-      builder.add(VertxWebSyntax.parse(path));
+      builder.add(PathSyntax.VERTX_WEB.parse(path));
     }
     return builder.build();
   }
